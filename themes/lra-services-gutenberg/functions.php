@@ -198,3 +198,35 @@ add_filter(
         return $tags->get_updated_html();
     }
 );
+
+/**
+ * Sector card photos: add a 2x srcset (the pattern stores the 414px file).
+ */
+add_filter(
+    'render_block_core/cover',
+    static function (string $content): string {
+        if (!str_contains($content, 'lra-sector')) {
+            return $content;
+        }
+
+        $tags = new WP_HTML_Tag_Processor($content);
+
+        if (!$tags->next_tag(['tag_name' => 'img', 'class_name' => 'wp-block-cover__image-background'])) {
+            return $content;
+        }
+
+        $src = (string) $tags->get_attribute('src');
+
+        // A photo the client picked from the Media Library keeps WordPress's own srcset.
+        if (!str_ends_with($src, '-414.avif')) {
+            return $content;
+        }
+
+        $tags->set_attribute('srcset', esc_url($src) . ' 414w, ' . esc_url(substr($src, 0, -9) . '-828.avif') . ' 828w');
+        $tags->set_attribute('sizes', '(max-width: 767px) 100vw, (max-width: 1024px) 50vw, 414px');
+        $tags->set_attribute('loading', 'lazy');
+        $tags->set_attribute('decoding', 'async');
+
+        return $tags->get_updated_html();
+    }
+);

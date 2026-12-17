@@ -25,6 +25,8 @@ function lra_section_styles(): array
         'hero'            => '/lra-hero/',
         'services-slider' => '/lra-intro-band|lra-slide/',
         'stats'           => '/lra-stats/',
+        'section-heading' => '/lra-section-head/',
+        'sectors'         => '/lra-sector-grid|lra-sectors/',
         'button-reverse'  => '/is-style-reverse/',
         'legacy'          => '/lra-(pill|accreditation|sector|term|form|field|survey|notice)/',
     ];

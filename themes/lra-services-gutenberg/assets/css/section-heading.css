@@ -1,0 +1,41 @@
+/**
+ * Centred section intro: small label, heading, paragraph. Shared by several sections.
+ */
+
+.lra-section-head {
+	text-align: center;
+}
+
+.lra-section-head > * {
+	margin-block: 0;
+}
+
+.lra-section-head .lra-eyebrow {
+	font-family: var(--wp--preset--font-family--open-sans);
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 24px;
+	letter-spacing: 3.3px;
+	text-transform: uppercase;
+}
+
+.lra-section-head .lra-section-title {
+	font-family: var(--wp--preset--font-family--open-sans);
+	font-size: 48px;
+	font-weight: 800;
+	line-height: 1;
+}
+
+.lra-section-head .lra-section-intro {
+	max-width: 703px;
+	margin: 12px auto 0;
+	font-size: 18px;
+	line-height: 26px;
+}
+
+@media (max-width: 767px) {
+	.lra-section-head .lra-section-title {
+		font-size: 32px;
+		line-height: 1.15;
+	}
+}

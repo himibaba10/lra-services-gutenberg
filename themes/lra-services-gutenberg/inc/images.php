@@ -39,6 +39,22 @@ function lra_hero_srcset(): string
     return implode(', ', $parts);
 }
 
+/**
+ * Whether the page being rendered shows the theme's own hero photo. The Cover
+ * filter records it, and block templates render before <head>, so wp_head can
+ * read it when deciding what to preload.
+ */
+function lra_uses_theme_hero(?bool $set = null): bool
+{
+    static $uses = false;
+
+    if (null !== $set) {
+        $uses = $set;
+    }
+
+    return $uses;
+}
+
 add_filter(
     'render_block_core/cover',
     static function (string $content): string {
@@ -48,19 +64,22 @@ add_filter(
 
         $tags = new WP_HTML_Tag_Processor($content);
 
-        while ($tags->next_tag('img')) {
-            if (!$tags->has_class('wp-block-cover__image-background')) {
-                continue;
-            }
+        if (!$tags->next_tag(['tag_name' => 'img', 'class_name' => 'wp-block-cover__image-background'])) {
+            return $content;
+        }
 
+        // Whatever the photo, it is the first thing visitors see.
+        $tags->set_attribute('fetchpriority', 'high');
+        $tags->set_attribute('decoding', 'async');
+        $tags->remove_attribute('loading');
+
+        // A photo the client picked keeps WordPress's own srcset and size.
+        if (str_ends_with((string) $tags->get_attribute('src'), '/assets/images/hero-1280.avif')) {
+            lra_uses_theme_hero(true);
             $tags->set_attribute('srcset', lra_hero_srcset());
             $tags->set_attribute('sizes', '100vw');
-            $tags->set_attribute('fetchpriority', 'high');
-            $tags->set_attribute('decoding', 'async');
-            $tags->remove_attribute('loading');
             $tags->set_attribute('width', '1280');
             $tags->set_attribute('height', '853');
-            break;
         }
 
         return $tags->get_updated_html();
@@ -70,7 +89,7 @@ add_filter(
 add_action(
     'wp_head',
     static function (): void {
-        if (!is_front_page()) {
+        if (!is_front_page() || !lra_uses_theme_hero()) {
             return;
         }
 

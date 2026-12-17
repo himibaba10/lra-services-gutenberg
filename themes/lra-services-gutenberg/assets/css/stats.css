@@ -1,0 +1,86 @@
+/**
+ * Stats row beside the slider (the counter itself is styled by the lra/counter block).
+ */
+
+.lra-stats {
+	gap: 41px;
+	margin-top: 40px!important;
+	min-width: 0;
+}
+
+.lra-stats>.wp-block-lra-counter {
+	position: relative;
+	margin: 0;
+}
+
+.lra-stats>:nth-child(1) {
+	width: 100px;
+}
+
+.lra-stats>:nth-child(2) {
+	width: 187px;
+}
+
+.lra-stats>:nth-child(3) {
+	width: 156px;
+}
+
+.lra-stats>:nth-child(4) {
+	width: 136px;
+}
+
+.lra-stats>.wp-block-lra-counter+.wp-block-lra-counter::before {
+	content: '';
+	position: absolute;
+	left: -21px;
+	top: 50%;
+	height: 50px;
+	margin-top: -25px;
+	border-left: 1px solid rgba(0,20,51,.3);
+}
+
+@keyframes lra-stat-in {
+	from {
+		opacity: 0;
+		transform: translate3d(0,40px,0);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.lra-stats>* {
+	animation: lra-stat-in .9s ease-out both;
+}
+
+@media(prefers-reduced-motion:reduce) {
+	.lra-stats>* {
+		animation: none;
+	}
+}
+
+@media(max-width:1024px) {
+	.lra-stats {
+		margin-top: 20px!important;
+		justify-content: space-between;
+	}
+}
+
+@media(max-width:767px) {
+	.lra-stats {
+		display: grid!important;
+		grid-template-columns: 1fr 1fr;
+		gap: 31px 41px;
+		align-items: center;
+	}
+
+	.lra-stats>.wp-block-lra-counter {
+		width: auto;
+	}
+
+	.lra-stats>.wp-block-lra-counter+.wp-block-lra-counter::before {
+		display: none;
+	}
+}

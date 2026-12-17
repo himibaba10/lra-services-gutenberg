@@ -1,0 +1,157 @@
+/**
+ * Styles for templates left over from the previous theme. Delete together with those templates.
+ */
+
+.lra-pill {
+	width: fit-content;
+}
+
+.lra-accreditation-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--20);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lra-accreditation-pill {
+	margin: 0;
+	padding: 0.45rem 0.85rem;
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--primary);
+	border: 1px solid var(--wp--preset--color--hairline);
+	border-radius: var(--wp--custom--radius--md);
+	font-size: var(--wp--preset--font-size--xs);
+	font-weight: 600;
+}
+
+.lra-sector-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--20);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lra-sector-pills li {
+	margin: 0;
+}
+
+.lra-sector-pill {
+	display: inline-block;
+	padding: 0.35rem 0.85rem;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--primary);
+	border: 1px solid var(--wp--preset--color--hairline);
+	border-radius: var(--wp--custom--radius--pill);
+	font-size: var(--wp--preset--font-size--xs);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.lra-sector-pill:hover {
+	border-color: var(--wp--preset--color--blue);
+	color: var(--wp--preset--color--blue-dark);
+}
+
+.lra-term-pills {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.lra-term-pills a {
+	display: inline-block;
+	padding: 0.25rem 0.65rem;
+	border-radius: var(--wp--custom--radius--sm);
+	background: var(--wp--preset--color--hairline);
+	color: var(--wp--preset--color--primary);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.lra-term-pills--navy a {
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--base);
+}
+
+.lra-form-grid {
+	display: grid;
+	grid-template-columns: repeat(2,minmax(0,1fr));
+	gap: 1rem;
+}
+
+.lra-field {
+	margin: 0;
+}
+
+.lra-field--full {
+	grid-column: 1/-1;
+}
+
+.lra-survey-form label {
+	display: block;
+	font-size: var(--wp--preset--font-size--xs);
+	font-weight: 600;
+	color: var(--wp--preset--color--primary);
+	margin-bottom: 0.35rem;
+}
+
+.lra-survey-form input[type=text],
+.lra-survey-form input[type=email],
+.lra-survey-form input[type=number],
+.lra-survey-form textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0.65rem 0.85rem;
+	font-size: var(--wp--preset--font-size--sm);
+	font-family: inherit;
+	color: var(--wp--preset--color--primary);
+	background: var(--wp--preset--color--base);
+	border: 1px solid #CBD5E1;
+	border-radius: var(--wp--custom--radius--md);
+}
+
+.lra-survey-form input:focus,
+.lra-survey-form textarea:focus {
+	outline: 2px solid var(--wp--preset--color--blue);
+	outline-offset: 1px;
+	border-color: var(--wp--preset--color--blue);
+}
+
+.lra-survey-form button {
+	cursor: pointer;
+	border: none;
+}
+
+.lra-notice {
+	padding: 0.85rem 1rem;
+	border-radius: var(--wp--custom--radius--md);
+	margin-bottom: 1rem;
+	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 500;
+}
+
+.lra-notice p {
+	margin: 0;
+}
+
+.lra-notice--success {
+	background: var(--wp--preset--color--aqua-tint);
+	color: var(--wp--preset--color--blue-dark);
+	border: 1px solid var(--wp--preset--color--blue);
+}
+
+.lra-notice--error {
+	background: #FEF2F2;
+	color: #991B1B;
+	border: 1px solid #FECACA;
+}
+
+@media(max-width:640px) {
+	.lra-form-grid {
+		grid-template-columns: 1fr;
+	}
+}

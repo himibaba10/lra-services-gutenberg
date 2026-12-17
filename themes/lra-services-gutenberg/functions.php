@@ -1,6 +1,6 @@
 <?php
 /**
- * Theme bootstrap: preload critical self-hosted fonts.
+ * Theme bootstrap: fonts, section styles, images and small front-end tweaks.
  *
  * @package LraServices\Theme
  */
@@ -10,6 +10,8 @@ declare(strict_types=1);
 if (!defined('ABSPATH')) {
     exit;
 }
+
+require_once __DIR__ . '/inc/styles.php';
 
 add_action(
     'wp_head',

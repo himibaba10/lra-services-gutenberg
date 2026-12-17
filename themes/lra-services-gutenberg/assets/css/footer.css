@@ -1,0 +1,186 @@
+/**
+ * Footer.
+ */
+
+.lra-footer .wp-block-cover .wp-block-cover__background.wp-block-cover__background.has-background-dim {
+	opacity: .85;
+}
+
+.lra-footer a {
+	text-decoration: none;
+}
+
+.lra-footer-cols {
+	flex-wrap: nowrap;
+}
+
+.lra-footer h3 {
+	margin: 0 0 20px;
+	font-family: var(--wp--preset--font-family--open-sans);
+	font-weight: 600;
+}
+
+.lra-footer .wp-block-image img {
+	filter: brightness(0) invert(1);
+}
+
+.lra-footer-links {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lra-footer-links li {
+	margin: 0;
+}
+
+.lra-footer-links a {
+	display: block;
+	line-height: 20px;
+	padding: 10px 0;
+	font-family: var(--wp--preset--font-family--open-sans);
+	font-weight: 600;
+	color: var(--wp--preset--color--base);
+	transition: color .2s;
+}
+
+.lra-footer-contact p,
+.lra-footer-contact .wp-block-button__link {
+	line-height: 24px;
+}
+
+.lra-footer-contact .wp-block-button__link {
+	color: var(--wp--preset--color--base);
+	white-space: nowrap;
+	overflow-wrap: normal;
+	transition: color .2s;
+}
+
+.lra-footer-links a:hover,
+.lra-footer-contact .wp-block-button__link:hover {
+	color: var(--wp--preset--color--aqua);
+}
+
+.lra-footer-bar a,
+.lra-footer-bar .wp-block-button__link {
+	color: var(--wp--preset--color--primary);
+}
+
+.lra-footer-bar a:hover,
+.lra-footer-bar .wp-block-button__link:hover {
+	color: var(--wp--preset--color--blue);
+}
+
+.lra-footer-legal p.lra-divided {
+	position: relative;
+	margin-left: 0;
+	padding-left: 46px;
+}
+
+.lra-footer-legal p.lra-divided::before,
+.lra-footer-legal p.lra-divided::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	width: 3.5px;
+	height: 14px;
+	margin-top: -7px;
+	border-radius: 2px;
+	background: var(--wp--preset--color--mint);
+}
+
+.lra-footer-legal p.lra-divided::before {
+	left: 16px;
+}
+
+.lra-footer-legal p.lra-divided::after {
+	left: 23.5px;
+}
+
+.lra-footer-legal .wp-block-buttons.lra-divided {
+	margin-left: 15px;
+}
+
+@media(max-width:1024px) {
+	.lra-footer-cols {
+		flex-wrap: wrap!important;
+	}
+
+	.lra-footer-cols>.wp-block-column:first-child {
+		flex-basis: 100%!important;
+	}
+
+	.lra-footer-cols>.wp-block-column:nth-child(2) {
+		flex-basis: 20%!important;
+	}
+
+	.lra-footer-cols>.wp-block-column:nth-child(3) {
+		flex-basis: 38%!important;
+	}
+
+	.lra-footer-cols>.wp-block-column:nth-child(4) {
+		flex-basis: 34%!important;
+	}
+}
+
+@media(max-width:781px) {
+	.lra-footer-cols {
+		flex-wrap: wrap;
+	}
+
+	.lra-footer-bar {
+		padding-left: 1.5rem!important;
+		padding-right: 1.5rem!important;
+		justify-content: center;
+		text-align: center;
+	}
+
+	.lra-footer-legal {
+		justify-content: center;
+	}
+}
+
+.lra-footer-cols>.wp-block-column:first-child {
+	margin-right: 30px;
+}
+
+@media(max-width:1024px) {
+	.lra-footer-cols>.wp-block-column:first-child {
+		margin-right: 0;
+	}
+}
+
+.lra-footer-bar .lra-linkedin .wp-block-button__link {
+	position: relative;
+	display: block;
+	width: 45px;
+	height: 45px;
+	padding: 0;
+	border-radius: 50%;
+	background: var(--wp--preset--color--aqua);
+	font-size: 0;
+	line-height: 0;
+	color: var(--wp--preset--color--ink);
+	transition: opacity .2s;
+}
+
+.lra-linkedin .wp-block-button__link::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 22px;
+	height: 25px;
+	margin: -12.5px 0 0 -11px;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z'/%3E%3C/svg%3E") center/contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'%3E%3Cpath d='M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z'/%3E%3C/svg%3E") center/contain no-repeat;
+	transition: background-color .2s;
+}
+
+.lra-footer-bar .lra-linkedin .wp-block-button__link:hover,
+.lra-footer-bar .lra-linkedin .wp-block-button__link:focus-visible {
+	background: var(--wp--preset--color--aqua);
+	color: var(--wp--preset--color--base);
+	opacity: .9;
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "lra/counter",
+  "version": "1.0.0",
+  "title": "Stat Counter",
+  "category": "widgets",
+  "icon": "chart-line",
+  "description": "A number that counts up when scrolled into view, with a label below it.",
+  "attributes": {
+    "value": {
+      "type": "number",
+      "default": 100
+    },
+    "from": {
+      "type": "number",
+      "default": 0
+    },
+    "suffix": {
+      "type": "string",
+      "default": "+"
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "duration": {
+      "type": "number",
+      "default": 4000
+    }
+  },
+  "supports": {
+    "html": false,
+    "interactivity": true
+  },
+  "textdomain": "lra-services-gutenberg-core",
+  "editorScript": "file:./index.js",
+  "viewScriptModule": "file:./view.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}

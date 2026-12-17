@@ -1,8 +1,8 @@
 <?php
 /**
- * Title: Services Slider
+ * Title: Stats and Services Slider
  * Slug: lra/services-slider
- * Description: Card slider (arrows + autoplay) that overlaps the bottom of the hero. Script loads from the core plugin.
+ * Description: Pale band under the hero: count-up stats on the left, card slider overlapping the hero on the right. Script loads from the core plugin.
  * Categories: lra-sections
  * Keywords: slider, services, carousel
  *
@@ -23,8 +23,10 @@ $lra_next  = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"
 <!-- wp:group {"align":"full","className":"lra-intro-band","style":{"spacing":{"padding":{"top":"0","bottom":"20px","left":"20px","right":"20px"},"margin":{"top":"0","bottom":"0"}}},"backgroundColor":"mint-wash","layout":{"type":"constrained","contentSize":"1280px"}} -->
 <div class="wp-block-group alignfull lra-intro-band has-mint-wash-background-color has-background" style="margin-top:0;margin-bottom:0;padding-top:0;padding-right:20px;padding-bottom:20px;padding-left:20px">
 
-    <!-- wp:group {"className":"lra-slider-wrap","layout":{"type":"flex","justifyContent":"right"}} -->
+    <!-- wp:group {"className":"lra-slider-wrap","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"top"}} -->
     <div class="wp-block-group lra-slider-wrap">
+
+        <!-- wp:pattern {"slug":"lra/stats"} /-->
 
         <!-- wp:group {"className":"lra-slider","layout":{"type":"default"}} -->
         <div class="wp-block-group lra-slider">

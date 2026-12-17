@@ -4,8 +4,8 @@
   "private": true,
   "description": "Block build tooling for LRA Services Core.",
   "scripts": {
-    "start": "wp-scripts start --webpack-src-dir=blocks --output-path=build/blocks",
-    "build": "wp-scripts build --webpack-src-dir=blocks --output-path=build/blocks && wp-scripts build editor/service-meta-panel.js --output-path=build/editor"
+    "start": "wp-scripts start --experimental-modules --webpack-src-dir=blocks --output-path=build/blocks",
+    "build": "wp-scripts build --experimental-modules --webpack-src-dir=blocks --output-path=build/blocks && wp-scripts build editor/service-meta-panel.js --output-path=build/editor"
   },
   "devDependencies": {
     "@wordpress/scripts": "^30.0.0"

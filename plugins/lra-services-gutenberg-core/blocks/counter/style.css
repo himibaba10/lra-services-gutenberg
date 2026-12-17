@@ -1,0 +1,23 @@
+.lra-counter__number {
+    margin: 0 0 10px;
+    color: var(--wp--preset--color--primary);
+    font-family: var(--wp--preset--font-family--lato);
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 28px;
+    font-variant-numeric: tabular-nums;
+}
+
+.lra-counter__label {
+    margin: 0;
+    color: var(--wp--preset--color--ink);
+    font-size: 16px;
+    line-height: 25px;
+}
+
+@media (max-width: 767px) {
+    .lra-counter__label {
+        font-size: 14px;
+        line-height: 22px;
+    }
+}

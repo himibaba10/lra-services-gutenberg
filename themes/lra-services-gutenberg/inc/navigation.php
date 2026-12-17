@@ -59,3 +59,37 @@ add_filter(
     10,
     2
 );
+
+/**
+ * Point root-relative links ("/about-us/") at this WordPress install.
+ *
+ * Patterns and page content use them so nothing is tied to one domain. When
+ * WordPress lives in a subfolder (example.com/lra-services) the browser would
+ * otherwise look for them at the domain root.
+ */
+add_filter(
+    'render_block',
+    static function (string $content): string {
+        if (!str_contains($content, 'href="/')) {
+            return $content;
+        }
+
+        $home_path = trailingslashit((string) wp_parse_url(home_url('/'), PHP_URL_PATH));
+        $tags      = new WP_HTML_Tag_Processor($content);
+
+        while ($tags->next_tag('a')) {
+            $href = $tags->get_attribute('href');
+
+            // "//host/..." is another site; a link that already has the subfolder is fine.
+            if (!is_string($href) || !str_starts_with($href, '/') || str_starts_with($href, '//')
+                || ('/' !== $home_path && str_starts_with($href, $home_path))) {
+                continue;
+            }
+
+            $tags->set_attribute('href', home_url($href));
+        }
+
+        return $tags->get_updated_html();
+    },
+    30
+);

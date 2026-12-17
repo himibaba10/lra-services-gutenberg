@@ -1,0 +1,113 @@
+/**
+ * Client logos: pill frame and CSS-only scrolling. The markup comes from inc/logos.php.
+ */
+
+/* Also applies in the editor, where the gallery is a still row. */
+.lra-logos .wp-block-image img,
+.lra-logos-item img {
+	width: 101px;
+	height: 50px;
+	object-fit: contain;
+}
+
+.lra-logos-marquee {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 23px 20px;
+	border: 1px solid #ddd;
+	border-radius: 200px;
+}
+
+.lra-logos-window {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+}
+
+.lra-logos-track {
+	display: flex;
+	width: max-content;
+	animation: lra-logos linear infinite;
+}
+
+/* Spacing is on each item, not a flex gap, so both halves are exactly equal. */
+.lra-logos-item {
+	flex: none;
+	margin-right: 50px;
+}
+
+.lra-logos-item figure {
+	margin: 0;
+}
+
+.lra-logos-item img {
+	display: block;
+}
+
+@keyframes lra-logos {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+.lra-logos-marquee:hover .lra-logos-track,
+.lra-logos-marquee:has(.lra-logos-toggle:checked) .lra-logos-track {
+	animation-play-state: paused;
+}
+
+/* Pause / play button: a real checkbox, so it works by keyboard without JavaScript. */
+.lra-logos-toggle {
+	appearance: none;
+	flex: none;
+	display: grid;
+	place-content: center;
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	border: 1px solid #ddd;
+	border-radius: 50%;
+	color: var(--wp--preset--color--primary);
+	cursor: pointer;
+}
+
+.lra-logos-toggle::before {
+	content: "";
+	width: 8px;
+	height: 10px;
+	border-inline: 3px solid;
+}
+
+.lra-logos-toggle:checked::before {
+	width: 0;
+	height: 0;
+	margin-left: 2px;
+	border-block: 6px solid transparent;
+	border-left: 9px solid;
+	border-right: 0;
+}
+
+.lra-logos-toggle:focus-visible {
+	outline: 3px solid var(--wp--preset--color--blue);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lra-logos-track {
+		width: auto;
+		flex-wrap: wrap;
+		justify-content: center;
+		row-gap: 16px;
+		animation: none;
+	}
+
+	.lra-logos-item {
+		margin-inline: 25px;
+	}
+
+	.lra-logos-copy,
+	.lra-logos-toggle {
+		display: none;
+	}
+}

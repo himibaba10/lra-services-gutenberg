@@ -29,6 +29,7 @@ function lra_section_styles(): array
         'section-heading' => '/lra-section-head/',
         'sectors'         => '/lra-sector-grid|lra-sectors/',
         'why-us'          => '/lra-why|lra-point/',
+        'logos'           => '/lra-logos/',
         'legacy'          => '/lra-(pill|accreditation|sector|term|form|field|survey|notice)/',
     ];
 }

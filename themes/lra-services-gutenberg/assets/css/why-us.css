@@ -1,0 +1,34 @@
+/**
+ * "Why We": only what block settings cannot do.
+ * Type, colours, spacing and the icon circle are set on the blocks in patterns/why-us.php.
+ */
+
+/* The photo fills the height of the text column. */
+.lra-why-columns > .wp-block-column {
+	display: flex;
+	flex-direction: column;
+}
+
+.lra-why-columns .wp-block-cover.lra-why-photo {
+	flex: 1;
+	margin: 0;
+	padding: 0;
+}
+
+/* The Icon block has no setting to stop it shrinking in a row. */
+.lra-point > .wp-block-icon {
+	flex: none;
+}
+
+@media (max-width: 781px) {
+	.lra-why .lra-section-head {
+		text-align: center;
+	}
+
+	/* Icon above the text. */
+	.lra-why .lra-point {
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+}

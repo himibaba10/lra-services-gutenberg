@@ -33,6 +33,14 @@
 	line-height: 26px;
 }
 
+.lra-section-head--left {
+	text-align: left;
+}
+
+.lra-section-head--left .lra-section-intro {
+	margin-inline: 0;
+}
+
 @media (max-width: 767px) {
 	.lra-section-head .lra-section-title {
 		font-size: 32px;

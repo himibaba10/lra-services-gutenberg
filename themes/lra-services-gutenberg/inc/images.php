@@ -148,3 +148,36 @@ add_filter(
         return $tags->get_updated_html();
     }
 );
+
+/**
+ * "Why We" photo: a smaller file for phones, lazy-loaded.
+ */
+add_filter(
+    'render_block_core/cover',
+    static function (string $content): string {
+        if (!str_contains($content, 'lra-why-photo')) {
+            return $content;
+        }
+
+        $tags = new WP_HTML_Tag_Processor($content);
+
+        if (!$tags->next_tag(['tag_name' => 'img', 'class_name' => 'wp-block-cover__image-background'])) {
+            return $content;
+        }
+
+        $src = (string) $tags->get_attribute('src');
+
+        if (!str_ends_with($src, 'why-us-1440.avif')) {
+            return $content;
+        }
+
+        $tags->set_attribute('srcset', esc_url(str_replace('-1440.', '-768.', $src)) . ' 768w, ' . esc_url($src) . ' 1440w');
+        $tags->set_attribute('sizes', '(max-width: 781px) 100vw, 990px');
+        $tags->set_attribute('width', '1440');
+        $tags->set_attribute('height', '1021');
+        $tags->set_attribute('loading', 'lazy');
+        $tags->set_attribute('decoding', 'async');
+
+        return $tags->get_updated_html();
+    }
+);

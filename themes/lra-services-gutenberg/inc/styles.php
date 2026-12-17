@@ -28,6 +28,7 @@ function lra_section_styles(): array
         'stats'           => '/lra-stats/',
         'section-heading' => '/lra-section-head/',
         'sectors'         => '/lra-sector-grid|lra-sectors/',
+        'why-us'          => '/lra-why|lra-point/',
         'legacy'          => '/lra-(pill|accreditation|sector|term|form|field|survey|notice)/',
     ];
 }

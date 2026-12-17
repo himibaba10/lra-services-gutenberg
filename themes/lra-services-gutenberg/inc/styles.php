@@ -20,6 +20,7 @@ if (!defined('ABSPATH')) {
 function lra_section_styles(): array
 {
     return [
+        'button'          => '/wp-block-button__link/',
         'header'          => '/lra-topbar|wp-block-navigation/',
         'footer'          => '/lra-footer/',
         'hero'            => '/lra-hero/',
@@ -27,7 +28,6 @@ function lra_section_styles(): array
         'stats'           => '/lra-stats/',
         'section-heading' => '/lra-section-head/',
         'sectors'         => '/lra-sector-grid|lra-sectors/',
-        'button-reverse'  => '/is-style-reverse/',
         'legacy'          => '/lra-(pill|accreditation|sector|term|form|field|survey|notice)/',
     ];
 }

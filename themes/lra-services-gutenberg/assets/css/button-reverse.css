@@ -1,7 +1,0 @@
-/**
- * "Reverse Gradient" button style.
- */
-
-.wp-block-button.is-style-reverse>.wp-block-button__link.wp-block-button__link:not(.has-background) {
-	background-image: var(--wp--preset--gradient--brand-hover),linear-gradient(90deg,#5DE9CC 0%,#166FC8 100%);
-}

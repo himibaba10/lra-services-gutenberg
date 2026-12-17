@@ -1,0 +1,29 @@
+/**
+ * Buttons: the gradient wipe on hover, and the "Reverse Gradient" style.
+ * Outline and plain-link buttons are left out on purpose.
+ */
+
+.wp-block-button:not(.is-style-secondary-outline):not(.is-style-plain-link) > .wp-block-button__link:not(.has-background) {
+	background-color: var(--wp--preset--color--blue);
+	/* Two layers: the hover gradient sits on top of the normal one, at zero width. */
+	background-image: var(--wp--preset--gradient--brand-hover), var(--wp--preset--gradient--brand);
+	background-repeat: no-repeat;
+	background-position: left center;
+	background-size: 0% 100%, 100% 100%;
+	transition: background-size .35s ease;
+}
+
+.wp-block-button:not(.is-style-secondary-outline):not(.is-style-plain-link) > .wp-block-button__link:not(.has-background):is(:hover, :focus-visible) {
+	background-size: 100% 100%, 100% 100%;
+}
+
+/* Reverse Gradient: same wipe, with the base gradient flipped. */
+.wp-block-button.is-style-reverse > .wp-block-button__link.wp-block-button__link:not(.has-background) {
+	background-image: var(--wp--preset--gradient--brand-hover), linear-gradient(90deg, #5DE9CC 0%, #166FC8 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-button > .wp-block-button__link {
+		transition: none !important;
+	}
+}

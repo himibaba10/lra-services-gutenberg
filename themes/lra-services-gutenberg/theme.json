@@ -270,7 +270,6 @@
     }
   },
   "styles": {
-    "css": ".wp-block-button:not(.is-style-secondary-outline):not(.is-style-plain-link)>.wp-block-button__link:not(.has-background){background-color:var(--wp--preset--color--blue);background-image:var(--wp--preset--gradient--brand-hover),var(--wp--preset--gradient--brand);background-repeat:no-repeat;background-position:left center;background-size:0% 100%,100% 100%;transition:background-size .35s ease;}.wp-block-button:not(.is-style-secondary-outline):not(.is-style-plain-link)>.wp-block-button__link:not(.has-background):is(:hover,:focus-visible){background-size:100% 100%,100% 100%;}@media (prefers-reduced-motion:reduce){.wp-block-button>.wp-block-button__link{transition:none!important;}}",
     "color": {
       "background": "var(--wp--preset--color--base)",
       "text": "var(--wp--preset--color--slate)"

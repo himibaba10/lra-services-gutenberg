@@ -1,6 +1,6 @@
 <?php
 /**
- * Registers compiled custom blocks from build/blocks/.
+ * Registers every compiled block found in build/blocks/.
  *
  * @package LraServices\Core\Blocks
  */
@@ -15,7 +15,7 @@ if (!\defined('ABSPATH')) {
 
 use LraServices\Core\Contracts\Registrable;
 
-final class AccreditationBar implements Registrable
+final class BlockRegistrar implements Registrable
 {
     public function register(): void
     {

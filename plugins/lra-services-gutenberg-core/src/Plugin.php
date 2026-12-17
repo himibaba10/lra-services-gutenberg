@@ -14,7 +14,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-use LraServices\Core\Blocks\AccreditationBar;
+use LraServices\Core\Blocks\BlockRegistrar;
 use LraServices\Core\Contracts\Registrable;
 
 use LraServices\Core\PostTypes\Accreditation;
@@ -80,7 +80,7 @@ final class Plugin
             new RegulationStandard(),
             new ServiceMeta(),
             new SurveyForm(),
-            new AccreditationBar(),
+            new BlockRegistrar(),
             new SiteOptions(),
             new SiteOptionsPage(),
             new SiteOptionsBinding(),

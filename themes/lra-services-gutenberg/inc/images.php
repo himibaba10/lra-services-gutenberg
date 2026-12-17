@@ -200,3 +200,30 @@ add_filter(
         return $tags->get_updated_html();
     }
 );
+
+/**
+ * Armed Forces card: a smaller background for phones; both images lazy-loaded.
+ */
+add_filter(
+    'render_block_core/cover',
+    static function (string $content): string {
+        if (!str_contains($content, 'lra-afc-card')) {
+            return $content;
+        }
+
+        $tags = new WP_HTML_Tag_Processor($content);
+
+        while ($tags->next_tag('img')) {
+            $src = (string) $tags->get_attribute('src');
+            $tags->set_attribute('loading', 'lazy');
+            $tags->set_attribute('decoding', 'async');
+
+            if (str_ends_with($src, '/afc-bg-1600.avif')) {
+                $tags->set_attribute('srcset', esc_url(str_replace('-1600.', '-768.', $src)) . ' 768w, ' . esc_url($src) . ' 1600w');
+                $tags->set_attribute('sizes', '(max-width: 1320px) 100vw, 1280px');
+            }
+        }
+
+        return $tags->get_updated_html();
+    }
+);

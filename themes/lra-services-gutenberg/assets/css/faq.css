@@ -1,0 +1,88 @@
+/**
+ * FAQ: question numbers, round arrow and smooth opening. Colours and type are block settings.
+ */
+
+.lra-faq-list {
+	counter-reset: lra-faq;
+}
+
+.lra-faq-list h3 {
+	color: inherit;
+	margin: 0;
+}
+
+.lra-faq-list .wp-block-accordion-heading__toggle {
+	min-height: 60px;
+	gap: 10px;
+}
+
+.lra-faq-list .wp-block-accordion-heading__toggle-title::before {
+	counter-increment: lra-faq;
+	content: counter(lra-faq) ".";
+}
+
+.lra-faq-list .wp-block-accordion-heading__toggle:hover .wp-block-accordion-heading__toggle-title {
+	text-decoration: none;
+}
+
+.lra-faq-list .wp-block-accordion-heading__toggle:focus-visible {
+	outline: 3px solid var(--wp--preset--color--aqua);
+	outline-offset: -3px;
+	border-radius: 10px;
+}
+
+/* White circle with a chevron in place of core's "+". */
+/* Selector is long so it beats core, which rotates this icon 45deg when open. */
+.lra-faq-list .wp-block-accordion-item.wp-block-accordion-item > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon {
+	flex: none;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--ink);
+	font-size: 0;
+	transform: none;
+}
+
+.lra-faq-list .wp-block-accordion-heading__toggle-icon::before {
+	content: "";
+	width: 9px;
+	height: 9px;
+	margin-top: -4px;
+	border: solid;
+	border-width: 0 1.5px 1.5px 0;
+	transform: rotate(45deg);
+	transition: transform .35s ease, margin .35s ease;
+}
+
+.lra-faq-list .is-open .wp-block-accordion-heading__toggle-icon::before {
+	margin-top: 4px;
+	transform: rotate(225deg);
+}
+
+.lra-faq-list .wp-block-accordion-panel > * {
+	margin-block: 0;
+}
+
+/*
+ * Smooth open and close. Browsers without interpolate-size open instantly.
+ * content-visibility keeps the answer visible while the panel closes.
+ */
+.lra-faq-list .wp-block-accordion-panel {
+	interpolate-size: allow-keywords;
+	box-sizing: border-box;
+	height: auto;
+	overflow: clip;
+	transition: height .35s ease, padding .35s ease, content-visibility .35s allow-discrete;
+}
+
+.lra-faq-list .wp-block-accordion-panel[hidden] {
+	height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lra-faq-list .wp-block-accordion-panel,
+	.lra-faq-list .wp-block-accordion-heading__toggle-icon::before {
+		transition: none;
+	}
+}

@@ -14,3 +14,5 @@ plugins/lra-services-gutenberg-core/node_modules/
 
 .DS_Store
 Thumbs.db
+!.github/
+!.github/**

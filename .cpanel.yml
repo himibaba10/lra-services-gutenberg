@@ -1,6 +1,3 @@
-# Used by cPanel > Git Version Control > "Deploy HEAD Commit".
-# Copies only the theme and plugin into the live site. Uploads, the database and
-# the plugin's vendor/ folder are left alone (rsync never deletes excluded files).
 ---
 deployment:
   tasks:

@@ -1,0 +1,8 @@
+# Used by cPanel > Git Version Control > "Deploy HEAD Commit".
+# Copies only the theme and plugin into the live site. Uploads, the database and
+# the plugin's vendor/ folder are left alone (rsync never deletes excluded files).
+---
+deployment:
+  tasks:
+    - /usr/bin/rsync -rlpt --delete --exclude node_modules --exclude vendor themes/lra-services-gutenberg/ /home/coxmrxhkzx/gutenberg.reactiveferdous.com/lra-services/wp-content/themes/lra-services-gutenberg/
+    - /usr/bin/rsync -rlpt --delete --exclude node_modules --exclude vendor plugins/lra-services-gutenberg-core/ /home/coxmrxhkzx/gutenberg.reactiveferdous.com/lra-services/wp-content/plugins/lra-services-gutenberg-core/

@@ -16,3 +16,5 @@ plugins/lra-services-gutenberg-core/node_modules/
 Thumbs.db
 !.github/
 !.github/**
+
+!.cpanel.yml

@@ -8,9 +8,8 @@
 name: Deploy
 
 on:
-  push:
-    branches: [main]
-    paths: ['themes/**', 'plugins/**', '.github/workflows/deploy.yml']
+  # Push trigger paused: deploys now go through cPanel Git (.cpanel.yml).
+  # Re-add a push trigger here if you switch back to GitHub Actions.
   workflow_dispatch:
 
 permissions:
